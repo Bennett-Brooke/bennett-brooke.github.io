@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooke Bennett — GNSS Accuracy: Trimble RTK vs Phone GPS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .figure-grid{display:grid;gap:1.2rem;margin-top:1rem}
+  .figure-grid figure{margin:0}
+  .figure-grid img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block}
+  .figure-grid a{display:block;border-radius:10px}
+  .figure-grid a:hover img{border-color:var(--accent)}
+  .figure-grid figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+  .table-wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin-top:.5rem}
+  th,td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left}
+  th{background:var(--card)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html" aria-current="page">Projects</a>
+  <a href="resume.html">Resume</a>
+</nav>
+<header>
+  <h1>GNSS Accuracy: Trimble RTK vs Phone GPS</h1>
+  <p>GEOG 352 — Field data collection with a Trimble RTK receiver</p>
+</header>
+<main id="content">
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>Compare how accurate a survey-grade Trimble RTK receiver is against a phone's GPS, and test
+    how the RTK receiver's accuracy changes in different field conditions. The test case was
+    mapping the boundary of the East Quad at Texas A&amp;M.</p>
+  </section>
+  <section id="role">
+    <h2>My role</h2>
+    <p>Collected the field data with my lab group; wrote the analysis and made the overlay map.</p>
+  </section>
+  <section id="data">
+    <h2>Data &amp; method</h2>
+    <ul>
+      <li>Recorded the RTK receiver's horizontal and vertical accuracy in three settings: an open
+      area, under a tree canopy, and next to a large building (the Oceanography and Meteorology
+      Building).</li>
+      <li>Collected points along the East Quad boundary with both the Trimble RTK receiver and a
+      phone GPS.</li>
+      <li>The Trimble used real-time corrections from the TxDOT Real Time Network (RTN) and
+      carrier-phase ranging. The phone used an uncorrected, autonomous GNSS solution.</li>
+      <li>Overlaid both sets of points in ArcGIS Online to compare them.</li>
+    </ul>
+  </section>
+  <section id="results">
+    <h2>Results</h2>
+    <p>The RTK receiver was accurate to a few centimeters in the open. Accuracy dropped under the
+    tree canopy, where leaves and branches weaken the signal, and dropped the most next to the
+    building, where it blocks some satellites and causes multipath interference.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Trimble RTK accuracy by environment</caption>
+        <thead>
+          <tr><th scope="col">Environment</th><th scope="col">Horizontal accuracy</th><th scope="col">Vertical accuracy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Open area</td><td>0.02 m</td><td>0.04 m</td></tr>
+          <tr><td>Under tree canopy</td><td>0.82 m</td><td>1.42 m</td></tr>
+          <tr><td>Next to a building</td><td>1.90 m</td><td>3.90 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On the East Quad, the Trimble points followed the inside edge of the sidewalk where the data
+    was collected. Many of the phone points landed out in the field or on the sidewalk, up to a
+    couple of meters off. For something like a property boundary, where a couple of meters can
+    put a fence on a neighbor's land, the Trimble boundary is the one to use.</p>
+  </section>
+  <section id="figures">
+    <h2>Figures</h2>
+    <p><em>Click any image to download it at full resolution.</em></p>
+    <div class="figure-grid">
+      <figure>
+        <a href="Trimble_vs_Phone_East_Quad.png" download><img src="Trimble_vs_Phone_East_Quad.png" alt="Map of the East Quad boundary with Trimble RTK points in blue following the sidewalk edge and phone GPS points in red scattered nearby (click to download full resolution)"></a>
+        <figcaption>East Quad boundary: Trimble RTK points (blue) vs phone GPS points
+        (red).</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Email: <a href="mailto:bennett.brooke.07@gmail.com">bennett.brooke.07@gmail.com</a></p>
+  <p>© <span id="y"></span> Brooke Bennett</p>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
