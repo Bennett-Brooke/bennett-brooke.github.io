@@ -9,6 +9,8 @@
   .figure-grid{display:grid;gap:1.2rem;margin-top:1rem}
   .figure-grid figure{margin:0}
   .figure-grid img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block}
+  .figure-grid a{display:block;border-radius:10px}
+  .figure-grid a:hover img{border-color:var(--accent)}
   .figure-grid figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
   .figure-grid video{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block}
 </style>
@@ -58,10 +60,11 @@
   </section>
   <section id="figures">
     <h2>Figures</h2>
+    <p><em>Click any image to download it at full resolution.</em></p>
     <p>Final poster and an animated flyover of the Crater Lake area.</p>
     <div class="figure-grid">
       <figure>
-        <img src="CraterLakeMap_Hypsometric.png" alt="Crater Lake topography and bathymetry poster with hypsometric tint, hillshade, and contours">
+        <a href="CraterLakeMap_Hypsometric.png" download><img src="CraterLakeMap_Hypsometric.png" alt="Crater Lake topography and bathymetry poster with hypsometric tint, hillshade, and contours (click to download full resolution)"></a>
         <figcaption>Crater Lake Topography and Bathymetry poster — multidirectional hillshade
         (z-value 2), percent-clip hypsometric tint, 50-ft contours with 250-ft index contours. </figcaption>
       </figure>
