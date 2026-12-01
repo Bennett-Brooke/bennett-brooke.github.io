@@ -9,6 +9,8 @@
   .figure-grid{display:grid;gap:1.2rem;margin-top:1rem}
   .figure-grid figure{margin:0}
   .figure-grid img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block}
+  .figure-grid a{display:block;border-radius:10px}
+  .figure-grid a:hover img{border-color:var(--accent)}
   .figure-grid figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
 </style>
 </head>
@@ -57,27 +59,28 @@
   </section>
   <section id="figures">
     <h2>Figures</h2>
+    <p><em>Click any image to download it at full resolution.</em></p>
     <p>Outputs produced by the script: hillshade, slope, RGB composite, and NDVI (before and
     after colormap).</p>
     <div class="figure-grid">
       <figure>
-        <img src="Hillshade_Terrain_Analysis.png" alt="Hillshade layer output from the DEM">
+        <a href="Hillshade_Terrain_Analysis.png" download><img src="Hillshade_Terrain_Analysis.png" alt="Hillshade layer output from the DEM (click to download full resolution)"></a>
         <figcaption>Hillshade output derived from the 1-arc-second DEM (azimuth 315, altitude 45).</figcaption>
       </figure>
       <figure>
-        <img src="Slope_Layer_Terrain_Analysis.png" alt="Slope layer output in degrees">
+        <a href="Slope_Layer_Terrain_Analysis.png" download><img src="Slope_Layer_Terrain_Analysis.png" alt="Slope layer output in degrees (click to download full resolution)"></a>
         <figcaption>Slope layer (degrees) derived from the DEM.</figcaption>
       </figure>
       <figure>
-        <img src="RGB_Composite_Terrain_Analysis.png" alt="RGB composite from Landsat 5 bands">
+        <a href="RGB_Composite_Terrain_Analysis.png" download><img src="RGB_Composite_Terrain_Analysis.png" alt="RGB composite from Landsat 5 bands (click to download full resolution)"></a>
         <figcaption>RGB composite built from Landsat 5 bands.</figcaption>
       </figure>
       <figure>
-        <img src="NDVI_Layer_Before_Colormap_Terrain_Analysis.png" alt="NDVI layer before colormap">
+        <a href="NDVI_Layer_Before_Colormap_Terrain_Analysis.png" download><img src="NDVI_Layer_Before_Colormap_Terrain_Analysis.png" alt="NDVI layer before colormap (click to download full resolution)"></a>
         <figcaption>NDVI raster before applying a colormap.</figcaption>
       </figure>
       <figure>
-        <img src="NDVI_Layer_After_Colormap_Terrain_Analysis.png" alt="NDVI layer after colormap">
+        <a href="NDVI_Layer_After_Colormap_Terrain_Analysis.png" download><img src="NDVI_Layer_After_Colormap_Terrain_Analysis.png" alt="NDVI layer after colormap (click to download full resolution)"></a>
         <figcaption>NDVI raster after applying a colormap.</figcaption>
       </figure>
     </div>
