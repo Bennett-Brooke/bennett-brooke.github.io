@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooke Bennett — Mapping Aggie Park</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .figure-grid{display:grid;gap:1.2rem;margin-top:1rem}
+  .figure-grid figure{margin:0}
+  .figure-grid img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block}
+  .figure-grid a{display:block;border-radius:10px}
+  .figure-grid a:hover img{border-color:var(--accent)}
+  .figure-grid figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html" aria-current="page">Projects</a>
+  <a href="resume.html">Resume</a>
+</nav>
+<header>
+  <h1>Mapping Aggie Park</h1>
+  <p>GEOG 352 — Field data collection with ArcGIS Online &amp; Field Maps</p>
+</header>
+<main id="content">
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>Map the features of Aggie Park at Texas A&amp;M by collecting data in the field, then share
+    the results in a web app anyone can open in a browser.</p>
+  </section>
+  <section id="role">
+    <h2>My role</h2>
+    <p>Sole author; set up the layers, collected the data on site, and built the web app.</p>
+  </section>
+  <section id="data">
+    <h2>Data &amp; method</h2>
+    <ul>
+      <li>Created hosted feature layers in ArcGIS Online for each feature type: lake areas
+      (polygons), sidewalks (lines), and electrical and waste features (points).</li>
+      <li>Collected the point, line, and polygon data in the park using ArcGIS Field Maps.</li>
+      <li>Built a web app in ArcGIS Online to display the collected layers over a basemap with a
+      legend.</li>
+    </ul>
+    <a class="btn" href="https://tamu.maps.arcgis.com/apps/instant/basic/index.html?appid=b2033bec055d49deb39314348225a154">Open the web app →</a>
+  </section>
+  <section id="figures">
+    <h2>Figures</h2>
+    <p><em>Click any image to download it at full resolution.</em></p>
+    <div class="figure-grid">
+      <figure>
+        <a href="Aggie_Park_Web_App.png" download><img src="Aggie_Park_Web_App.png" alt="Web app map of Aggie Park showing lake areas, sidewalks, and electrical and waste points (click to download full resolution)"></a>
+        <figcaption>The finished web app, showing lake areas, sidewalks, and electrical and waste
+        features collected in the field.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Email: <a href="mailto:bennett.brooke.07@gmail.com">bennett.brooke.07@gmail.com</a></p>
+  <p>© <span id="y"></span> Brooke Bennett</p>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
