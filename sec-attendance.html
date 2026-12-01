@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooke Bennett — Climate vs Crowd: SEC Football Attendance</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .figure-grid{display:grid;gap:1.2rem;margin-top:1rem}
+  .figure-grid figure{margin:0}
+  .figure-grid img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block;background:#fff}
+  .figure-grid img.narrow{max-width:520px}
+  .figure-grid a{display:block;border-radius:10px}
+  .figure-grid a:hover img{border-color:var(--accent)}
+  .figure-grid figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+  pre{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;overflow-x:auto;font-size:.85rem;line-height:1.5}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html" aria-current="page">Projects</a>
+  <a href="resume.html">Resume</a>
+</nav>
+<header>
+  <h1>Climate vs Crowd: SEC Football Attendance</h1>
+  <p>GEOG 312 — Statistical analysis in R</p>
+</header>
+<main id="content">
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>Does temperature affect attendance at SEC football games? SEC schools span a wide range of
+    climates, from the Gulf Coast to Kentucky and Missouri, which makes the conference a good place
+    to test whether weather affects fans differently depending on what they're used to.</p>
+  </section>
+  <section id="role">
+    <h2>My role</h2>
+    <p>Member of a four-person team (Andrea Figueroa, Brooke Bennett, Garik Sharma, Chanmolly
+    Nou). I wrote the R code for the statistical analysis and made all of the graphs and
+    tables.</p>
+  </section>
+  <section id="data">
+    <h2>Data &amp; method</h2>
+    <p><strong>Data:</strong></p>
+    <ul>
+      <li>Attendance and game-day temperature for every SEC in-conference home game, 2022–2025,
+      from official NCAA box scores on each school's athletics site</li>
+      <li>NOAA and National Weather Service data to fill in missing temperatures</li>
+      <li>Texas and Oklahoma were left out as home teams since they joined the SEC in 2024</li>
+    </ul>
+    <p><strong>Method (R):</strong></p>
+    <ul>
+      <li>Calculated average attendance and temperature for each team.</li>
+      <li>Ran Shapiro-Wilk tests on each team's attendance and temperature to check for
+      normality.</li>
+      <li>Used a Pearson correlation when both were normally distributed and Spearman's rank
+      correlation otherwise.</li>
+      <li>Built the results tables with <code>dplyr</code> and the scatter plots and box plot
+      with <code>ggplot2</code>.</li>
+    </ul>
+    <p>The core of the analysis loops through each team, picks the right test, and records the
+    result:</p>
+<pre><code>for (team in teams) {
+  temp_df &lt;- subset(df, SCHOOL.NAME == team)
+
+  shapiroAttendance  &lt;- shapiro.test(temp_df$ATTENDANCE)
+  shapiroTemperature &lt;- shapiro.test(temp_df$TEMPERATURE)
+
+  # Pearson if both are normal, otherwise Spearman
+  if (shapiroAttendance$p.value &gt; 0.05 &amp; shapiroTemperature$p.value &gt; 0.05) {
+    correlation &lt;- suppressWarnings(cor.test(temp_df$ATTENDANCE,
+                     temp_df$TEMPERATURE, method = "pearson"))
+    test &lt;- "Pearson"
+  } else {
+    correlation &lt;- suppressWarnings(cor.test(temp_df$ATTENDANCE,
+                     temp_df$TEMPERATURE, method = "spearman"))
+    test &lt;- "Spearman"
+  }
+
+  table2 &lt;- rbind(table2, data.frame(
+    team = team,
+    shapiro_attendance  = shapiroAttendance$p.value,
+    shapiro_temperature = shapiroTemperature$p.value,
+    test = test,
+    r = as.numeric(correlation$estimate),
+    p_value = correlation$p.value
+  ))
+}</code></pre>
+  </section>
+  <section id="results">
+    <h2>Results</h2>
+    <p>Only Arkansas (r = .669, p = .009) and South Carolina (r = .613, p = .012) showed a
+    significant correlation between temperature and attendance, with more fans showing up on
+    warmer days. Every other team's attendance stayed about the same no matter the temperature.
+    Overall, fans go to games whether the weather is comfortable or not.</p>
+    <p>Limitations: some schools reported only one attendance number per season, and only 9 of
+    200+ games had any recorded rain, so precipitation couldn't be tested.</p>
+  </section>
+  <section id="figures">
+    <h2>Figures</h2>
+    <p><em>Click any image to download it at full resolution.</em></p>
+    <div class="figure-grid">
+      <figure>
+        <a href="Scatter_All_Teams_SEC_Attendance.png" download><img src="Scatter_All_Teams_SEC_Attendance.png" alt="Scatter plot of game attendance against temperature for all SEC teams, color coded by team (click to download full resolution)"></a>
+        <figcaption>Game attendance vs. temperature for all SEC teams. Each point is one
+        game.</figcaption>
+      </figure>
+      <figure>
+        <a href="Scatter_ARK_SC_SEC_Attendance.png" download><img src="Scatter_ARK_SC_SEC_Attendance.png" alt="Scatter plot of attendance against temperature for Arkansas and South Carolina, showing attendance rising with temperature (click to download full resolution)"></a>
+        <figcaption>Arkansas and South Carolina, the only two teams with a significant
+        correlation.</figcaption>
+      </figure>
+      <figure>
+        <a href="Boxplot_SEC_Attendance.png" download><img src="Boxplot_SEC_Attendance.png" alt="Box plot of game attendance by SEC team (click to download full resolution)"></a>
+        <figcaption>Distribution of game attendance by team.</figcaption>
+      </figure>
+      <figure>
+        <a href="Correlation_Results_SEC_Attendance.png" download><img class="narrow" src="Correlation_Results_SEC_Attendance.png" alt="Table of Shapiro-Wilk normality p-values, correlation test used, r, and p for each SEC team (click to download full resolution)"></a>
+        <figcaption>Normality tests, correlation test used, and results for each team.</figcaption>
+      </figure>
+      <figure>
+        <a href="Descriptive_Stats_SEC_Attendance.png" download><img class="narrow" src="Descriptive_Stats_SEC_Attendance.png" alt="Table of average attendance and average temperature for each SEC team (click to download full resolution)"></a>
+        <figcaption>Average attendance and temperature by team.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Email: <a href="mailto:bennett.brooke.07@gmail.com">bennett.brooke.07@gmail.com</a></p>
+  <p>© <span id="y"></span> Brooke Bennett</p>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
