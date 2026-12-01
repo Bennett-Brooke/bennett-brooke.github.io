@@ -14,17 +14,18 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to main content</a>
 <nav>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
-  <a href="projects.html">Projects</a>
+  <a href="projects.html" aria-current="page">Projects</a>
   <a href="resume.html">Resume</a>
 </nav>
 <header>
   <h1>Hillshade &amp; Hypsometric Cartography</h1>
   <p>GEOG 395 — Topographic poster design in ArcGIS Pro</p>
 </header>
-<main>
+<main id="content">
   <section id="problem">
     <h2>Problem</h2>
     <p>Design a poster-quality topographic map of Crater Lake intended to be printed and used by
@@ -65,9 +66,9 @@
         (z-value 2), percent-clip hypsometric tint, 50-ft contours with 250-ft index contours. </figcaption>
       </figure>
       <figure>
-        <video controls>
+        <video controls aria-label="Animated flyover of the Crater Lake hypsometric map">
           <source src="BennettBrooke_CraterLake.mp4" type="video/mp4">
-          Your browser does not support the video tag.
+          <a href="BennettBrooke_CraterLake.mp4">Download the Crater Lake flyover video</a>
         </video>
         <figcaption>Animated flyover of the Crater Lake map.</figcaption>
       </figure>
