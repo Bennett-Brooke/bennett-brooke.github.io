@@ -14,17 +14,18 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to main content</a>
 <nav>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
-  <a href="projects.html">Projects</a>
+  <a href="projects.html" aria-current="page">Projects</a>
   <a href="resume.html">Resume</a>
 </nav>
 <header>
   <h1>Spatiotemporal Visualization of Hurricanes</h1>
   <p>GEOG 395 — Thematic cartography in ArcGIS Pro</p>
 </header>
-<main>
+<main id="content">
   <section id="problem">
     <h2>Problem</h2>
     <p>Hurricane tracks change in both space and time, which makes them hard to show on a single
@@ -78,5 +79,10 @@
   <p>© <span id="y"></span> Brooke Bennett</p>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+}
+</script>
 </body>
 </html>
